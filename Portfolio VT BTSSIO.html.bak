@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Timéo Vigneron — Portfolio BTS SIO SISR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bp-blue-950: #16140f;
+    --bp-blue-900: #1e1a13;
+    --bp-blue-800: #2b2519;
+    --line: rgba(226, 205, 172, 0.14);
+    --line-strong: rgba(226, 205, 172, 0.30);
+    --paper: #f6f0e6;
+    --paper-dim: #bdae9a;
+    --signal: #3fb8ab;
+    --ok: #dba24e;
+    --radius: 8px;
+    --maxw: 1080px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background: var(--bp-blue-950);
+    background-image: radial-gradient(var(--line-strong) 1px, transparent 1px);
+    background-size: 22px 22px;
+    color: var(--paper);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  a{color:inherit;}
+  .mono{font-family:'JetBrains Mono', monospace; letter-spacing: 0.01em;}
+  .wrap{max-width: var(--maxw); margin: 0 auto; padding: 0 28px;}
+
+  nav{position: sticky; top:0; z-index: 50; background: rgba(22, 20, 15, 0.86); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line);}
+  nav .wrap{display:flex; align-items:center; justify-content:space-between; height:62px;}
+  .brand{display:flex; align-items:center; gap:10px; font-weight:600; font-size:15px;}
+  .brand-dot{width:8px; height:8px; border-radius:50%; background: var(--ok); box-shadow: 0 0 8px var(--ok);}
+  .navlinks{display:flex; gap:24px; font-size:13.5px; color: var(--paper-dim);}
+  .navlinks a{text-decoration:none; transition: color .15s; padding: 4px 0;}
+  .navlinks a:hover, .navlinks a.active{color: var(--paper);}
+  a:focus-visible, button:focus-visible{outline: 2px solid var(--signal); outline-offset: 3px;}
+
+  header.hero{padding: 84px 0 60px;}
+  .pills{display:flex; gap:8px; margin-bottom:22px; flex-wrap:wrap;}
+  .pill{font-family:'JetBrains Mono', monospace; font-size:11.5px; color: var(--ok); border:1px solid rgba(219,162,78,0.4); background: rgba(219,162,78,0.08); padding:5px 10px; border-radius: var(--radius);}
+  h1{font-family:'Sora', sans-serif; font-weight:700; font-size: clamp(36px, 5vw, 56px); line-height: 1.08; letter-spacing:-0.01em;}
+  .role{font-family:'Sora', sans-serif; font-size: 19px; color: var(--signal); margin-top:14px; font-weight:500;}
+  .intro{margin-top:16px; max-width: 60ch; color: var(--paper-dim); font-size:16px;}
+  .hero-actions{display:flex; gap:14px; margin-top:32px; flex-wrap:wrap;}
+  .btn{font-family:'JetBrains Mono', monospace; font-size: 13.5px; padding: 11px 18px; border-radius: var(--radius); text-decoration:none; display:inline-flex; align-items:center; gap:8px; transition: all .15s; border: 1px solid var(--line-strong);}
+  .btn-primary{background: var(--signal); color: var(--bp-blue-950); border-color: var(--signal); font-weight:500;}
+  .btn-primary:hover{background:#ff8f4d;}
+  .btn-ghost{color: var(--paper);}
+  .btn-ghost:hover{border-color: var(--paper); background: rgba(255,255,255,0.04);}
+  .hero-sub{margin-top:36px; font-family:'JetBrains Mono', monospace; font-size:11.5px; color: var(--paper-dim); letter-spacing:0.06em; border-top:1px solid var(--line); padding-top:18px;}
+
+  section{padding: 66px 0; border-top: 1px solid var(--line);}
+  .kicker{font-family:'JetBrains Mono', monospace; font-size: 12.5px; color: var(--signal); margin-bottom: 10px;}
+  h2{font-family:'Sora', sans-serif; font-size: 30px; font-weight:600; max-width: 34ch;}
+  .lede{color: var(--paper-dim); max-width: 64ch; margin-top: 14px; font-size:15.5px;}
+
+  /* A PROPOS */
+  .about-grid{display:grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 36px;}
+  .about-grid p{color: var(--paper-dim); font-size: 15px; margin-bottom: 14px;}
+  .facts{display:flex; flex-direction:column; gap:1px; background:var(--line); border:1px solid var(--line); align-self:start;}
+  .fact{background: var(--bp-blue-950); padding: 16px 18px;}
+  .fact-num{font-family:'JetBrains Mono', monospace; font-size:11px; color: var(--signal);}
+  .fact-title{font-weight:600; font-size:14.5px; margin-top:4px;}
+  .fact-sub{color: var(--paper-dim); font-size:13px; margin-top:4px;}
+
+  /* COMPETENCES - blocs referentiel */
+  .bloc-grid{display:grid; grid-template-columns: repeat(2, 1fr); gap:1px; background: var(--line); border:1px solid var(--line); margin-top: 36px;}
+  .bloc-card{background: var(--bp-blue-950); padding: 24px 26px;}
+  .bloc-head{display:flex; justify-content:space-between; align-items:flex-start; gap:10px;}
+  .bloc-letter{font-family:'JetBrains Mono', monospace; font-size:11px; color: var(--paper-dim);}
+  .bloc-count{font-family:'JetBrains Mono', monospace; font-size:11px; color: var(--ok); border:1px solid rgba(219,162,78,0.4); padding:3px 8px; border-radius: var(--radius); white-space:nowrap;}
+  .bloc-title{font-family:'Sora', sans-serif; font-size:16px; font-weight:600; margin-top:8px; margin-bottom:14px;}
+  .bloc-list{list-style:none; display:flex; flex-direction:column; gap:7px;}
+  .bloc-list li{font-size:13px; color: var(--paper-dim); padding-left:16px; position:relative;}
+  .bloc-list li::before{content:"—"; position:absolute; left:0; color: var(--line-strong);}
+
+  /* PROJETS */
+  .proj-grid{display:grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--line); margin-top: 36px; border:1px solid var(--line);}
+  .proj{background: var(--bp-blue-950); padding: 26px; display:flex; flex-direction:column; gap: 10px;}
+  .proj-head{display:flex; justify-content:space-between; align-items:flex-start; gap:12px;}
+  .proj-num{font-family:'JetBrains Mono', monospace; font-size:11px; color: var(--paper-dim);}
+  .proj-date{font-family:'JetBrains Mono', monospace; font-size:11px; color: var(--paper-dim);}
+  .proj-title{font-family:'Sora', sans-serif; font-size:16.5px; font-weight:600;}
+  .proj-desc{color: var(--paper-dim); font-size: 13.5px;}
+  .proj-tags{display:flex; flex-wrap:wrap; gap:6px; margin-top:auto; padding-top:8px;}
+  .proj-tag{font-family:'JetBrains Mono', monospace; font-size:10.5px; color: var(--paper-dim); border:1px solid var(--line-strong); padding:3px 7px; border-radius: var(--radius);}
+  .proj-link{font-size:13px; color: var(--signal); text-decoration:none; margin-top:4px;}
+  .proj.stage{border-left:2px solid var(--signal);}
+
+  /* TABLEAU DE SYNTHESE */
+  .synth-wrap{overflow-x:auto; margin-top:32px; border:1px solid var(--line);}
+  table{width:100%; border-collapse:collapse; font-size:13px; min-width:640px;}
+  th, td{padding:12px 14px; text-align:left; border-bottom:1px solid var(--line); white-space:nowrap;}
+  th{font-family:'JetBrains Mono', monospace; font-size:11px; color: var(--paper-dim); font-weight:500; background: rgba(255,255,255,0.02);}
+  td:first-child, th:first-child{white-space:normal; min-width:220px;}
+  tbody tr:last-child td{border-bottom:none;}
+  .chk{color: var(--ok); font-weight:600;}
+  .dash{color: var(--line-strong);}
+  .synth-note{margin-top:14px; font-size:12px; color: var(--paper-dim); font-family:'JetBrains Mono', monospace;}
+
+  /* VEILLE */
+  .veille-list{margin-top:36px; display:flex; flex-direction:column;}
+  .veille-item{display:grid; grid-template-columns: 120px 1fr; gap:20px; padding: 18px 0; border-bottom:1px solid var(--line);}
+  .veille-date{font-family:'JetBrains Mono', monospace; font-size:12.5px; color: var(--paper-dim);}
+  .veille-title{font-weight:600; font-size:15px;}
+  .veille-desc{color: var(--paper-dim); font-size:14px; margin-top:6px;}
+
+  footer{padding: 60px 0 40px; border-top:1px solid var(--line);}
+  .contact-links{display:flex; gap:22px; flex-wrap:wrap; margin-top:18px;}
+  .contact-links a{font-family:'JetBrains Mono', monospace; font-size:14px; text-decoration:none; color: var(--paper-dim); border-bottom:1px solid transparent; transition: color .15s, border-color .15s;}
+  .contact-links a:hover{color: var(--paper); border-color: var(--paper-dim);}
+  .fine{margin-top:40px; font-size:12px; color: var(--paper-dim); font-family:'JetBrains Mono', monospace;}
+
+  @media (max-width: 760px){
+    .navlinks{display:none;}
+    .about-grid{grid-template-columns:1fr;}
+    .bloc-grid{grid-template-columns:1fr;}
+    .proj-grid{grid-template-columns:1fr;}
+    .veille-item{grid-template-columns:1fr; gap:4px;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand"><span class="brand-dot"></span>VIGNERON / Timéo</div>
+    <div class="navlinks">
+      <a href="#accueil">Accueil</a>
+      <a href="#a-propos">À propos</a>
+      <a href="#competences">Compétences</a>
+      <a href="#projets">Projets</a>
+      <a href="#referentiel">Référentiel</a>
+      <a href="#veille">Veille</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="accueil">
+  <div class="wrap">
+    <div class="pills">
+      <span class="pill">BTS SIO</span>
+      <span class="pill">SISR</span>
+      <span class="pill">Metz, France</span>
+    </div>
+    <h1>Timéo Vigneron</h1>
+    <div class="role">Étudiant BTS SIO — SISR</div>
+    <p class="intro">Étudiant en informatique spécialisé dans les systèmes, réseaux et infrastructures.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#projets">Voir mes projets</a>
+      <a class="btn btn-ghost" href="#contact">Me contacter</a>
+    </div>
+    <div class="hero-sub">LYCÉE ROBERT SCHUMAN · METZ · SESSION 2027</div>
+  </div>
+</header>
+
+<section id="a-propos">
+  <div class="wrap">
+    <div class="kicker">01 — À PROPOS</div>
+    <h2>Parcours et orientation</h2>
+    <p class="lede">Profil construit autour du référentiel BTS SIO option SISR, avec un focus sur les infrastructures et les services informatiques.</p>
+
+    <div class="about-grid">
+      <div>
+        <p>Je suis Timéo Vigneron, 19 ans, étudiant en BTS SIO — Services Informatiques aux Organisations, option SISR au Lycée Robert Schuman (Metz).</p>
+        <p>L'informatique est un domaine qui me passionne.</p>
+        <p>Ce portfolio regroupe mes réalisations professionnelles, les compétences du référentiel mobilisées, et une veille technologique régulière sur les domaines systèmes, réseaux et cybersécurité.</p>
+      </div>
+      <div class="facts">
+        <div class="fact">
+          <div class="fact-num">01</div>
+          <div class="fact-title">Formation</div>
+          <div class="fact-sub">BTS SIO — Services Informatiques aux Organisations<br>Option SISR — Solutions d'Infrastructure, Systèmes et Réseaux</div>
+        </div>
+        <div class="fact">
+          <div class="fact-num">02</div>
+          <div class="fact-title">Établissement</div>
+          <div class="fact-sub">Lycée Robert Schuman — Metz<br>Session 2027</div>
+        </div>
+        <div class="fact">
+          <div class="fact-num">03</div>
+          <div class="fact-title">Spécialisation</div>
+          <div class="fact-sub">Systèmes, réseaux et infrastructures<br>Parcours SISR orienté administration et services informatiques</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="competences">
+  <div class="wrap">
+    <div class="kicker">02 — COMPÉTENCES</div>
+    <h2>Référentiel BTS SIO — Épreuve E5</h2>
+    <p class="lede">Les six blocs de compétences du tableau de synthèse. [Ajuste le nombre de projets et les compétences réellement mobilisées au fil de ton année.]</p>
+
+    <div class="bloc-grid">
+      <div class="bloc-card">
+        <div class="bloc-head"><span class="bloc-letter">BLOC 1</span><span class="bloc-count">6 projet(s)</span></div>
+        <div class="bloc-title">Gérer le patrimoine informatique</div>
+        <ul class="bloc-list">
+          <li>Recenser et identifier les ressources numériques</li>
+          <li>Exploiter des référentiels, normes et standards</li>
+          <li>Mettre en place et vérifier les niveaux d'habilitation associés à un service</li>
+          <li>Vérifier les conditions de la continuité d'un service informatique</li>
+          <li>Gérer des sauvegardes</li>
+        </ul>
+      </div>
+      <div class="bloc-card">
+        <div class="bloc-head"><span class="bloc-letter">BLOC 2</span><span class="bloc-count">3 projet(s)</span></div>
+        <div class="bloc-title">Répondre aux incidents et aux demandes d'assistance et d'évolution</div>
+        <ul class="bloc-list">
+          <li>Collecter, suivre et orienter des demandes</li>
+          <li>Traiter des demandes concernant les services réseau et système</li>
+          <li>Traiter des demandes concernant les applications</li>
+        </ul>
+      </div>
+      <div class="bloc-card">
+        <div class="bloc-head"><span class="bloc-letter">BLOC 1</span><span class="bloc-count">0 projet(s)</span></div>
+        <div class="bloc-title">Développer la présence en ligne de l'organisation</div>
+        <ul class="bloc-list">
+          <li>Participer à la valorisation de l'image de l'organisation sur les médias numériques</li>
+          <li>Référencer les services en ligne et mesurer leur visibilité</li>
+          <li>Participer à l'évolution d'un site web exploitant les données de l'organisation</li>
+        </ul>
+      </div>
+      <div class="bloc-card">
+        <div class="bloc-head"><span class="bloc-letter">BLOC 1</span><span class="bloc-count">4 projet(s)</span></div>
+        <div class="bloc-title">Travailler en mode projet</div>
+        <ul class="bloc-list">
+          <li>Analyser les objectifs et les modalités d'organisation d'un projet</li>
+          <li>Planifier les activités</li>
+          <li>Évaluer les indicateurs de suivi d'un projet et analyser les écarts</li>
+        </ul>
+      </div>
+      <div class="bloc-card">
+        <div class="bloc-head"><span class="bloc-letter">BLOC 2</span><span class="bloc-count">4 projet(s)</span></div>
+        <div class="bloc-title">Mettre à disposition des utilisateurs un service informatique</div>
+        <ul class="bloc-list">
+          <li>Réaliser les tests d'intégration et d'acceptation d'un service</li>
+          <li>Déployer un service</li>
+          <li>Accompagner les utilisateurs dans la mise en place d'un service</li>
+        </ul>
+      </div>
+      <div class="bloc-card">
+        <div class="bloc-head"><span class="bloc-letter">BLOC 2</span><span class="bloc-count">3 projet(s)</span></div>
+        <div class="bloc-title">Organiser son développement professionnel</div>
+        <ul class="bloc-list">
+          <li>Mettre en place son environnement d'apprentissage personnel</li>
+          <li>Mettre en œuvre des outils et stratégies de veille informationnelle</li>
+          <li>Gérer son identité professionnelle</li>
+          <li>Développer son projet professionnel</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projets">
+  <div class="wrap">
+    <div class="kicker">03 — PROJETS</div>
+    <h2>Réalisations professionnelles</h2>
+    <p class="lede">Projets issus de ton tableau de synthèse E5. Une fiche détaillée par projet, avec contexte et compétences associées.</p>
+
+    <div class="proj-grid">
+      <article class="proj">
+        <div class="proj-head"><span class="proj-num">VT_Projet1</span><span class="proj-date">05/09/2025</span></div>
+        <div class="proj-title">Installation et configuration du poste de travail</div>
+        <p class="proj-desc">[Contexte, ce que tu as concrètement installé/configuré, résultat.]</p>
+        <div class="proj-tags"><span class="proj-tag">Bloc 1</span><span class="proj-tag">Bloc 2</span></div>
+        <a class="proj-link" href="[lien fiche]">Voir le projet →</a>
+      </article>
+
+      <article class="proj">
+        <div class="proj-head"><span class="proj-num">VT_Projet2</span><span class="proj-date">17/09/2025</span></div>
+        <div class="proj-title">Installation de VM et de système d'exploitation</div>
+        <p class="proj-desc">[Contexte, outils de virtualisation utilisés, résultat.]</p>
+        <div class="proj-tags"><span class="proj-tag">Bloc 2</span></div>
+        <a class="proj-link" href="[lien fiche]">Voir le projet →</a>
+      </article>
+
+      <article class="proj">
+        <div class="proj-head"><span class="proj-num">VT_Projet3</span><span class="proj-date">04/12/2025</span></div>
+        <div class="proj-title">Mise en place et gestion d'une infrastructure Active Directory sur Windows 2016</div>
+        <p class="proj-desc">[Contexte, rôles installés, résultat.]</p>
+        <div class="proj-tags"><span class="proj-tag">Bloc 1</span></div>
+        <a class="proj-link" href="[lien fiche]">Voir le projet →</a>
+      </article>
+
+      <article class="proj">
+        <div class="proj-head"><span class="proj-num">VT_Projet4</span><span class="proj-date">05/03/2026</span></div>
+        <div class="proj-title">Concepts et configuration de base de la commutation</div>
+        <p class="proj-desc">[Contexte, paramétrage réalisé, résultat.]</p>
+        <div class="proj-tags"><span class="proj-tag">Bloc 2</span></div>
+        <a class="proj-link" href="[lien fiche]">Voir le projet →</a>
+      </article>
+
+      <article class="proj">
+        <div class="proj-head"><span class="proj-num">VT_Projet5</span><span class="proj-date">19/03/2026</span></div>
+        <div class="proj-title">VLAN inter-commutateur</div>
+        <p class="proj-desc">[Contexte, VLAN mis en place, résultat.]</p>
+        <div class="proj-tags"><span class="proj-tag">Bloc 2</span></div>
+        <a class="proj-link" href="[lien fiche]">Voir le projet →</a>
+      </article>
+
+      <article class="proj">
+        <div class="proj-head"><span class="proj-num">VT_Projet6</span><span class="proj-date">02/04/2026</span></div>
+        <div class="proj-title">Routage inter-VLAN</div>
+        <p class="proj-desc">[Contexte, configuration du routage, résultat.]</p>
+        <div class="proj-tags"><span class="proj-tag">Bloc 2</span></div>
+        <a class="proj-link" href="[lien fiche]">Voir le projet →</a>
+      </article>
+
+      <article class="proj">
+        <div class="proj-head"><span class="proj-num">VT_Projet7</span><span class="proj-date">25/03/2026</span></div>
+        <div class="proj-title">OCS-GLPI</div>
+        <p class="proj-desc">[Contexte, mise en place de l'inventaire et de la gestion de parc, résultat.]</p>
+        <div class="proj-tags"><span class="proj-tag">Bloc 1</span></div>
+        <a class="proj-link" href="[lien fiche]">Voir le projet →</a>
+      </article>
+
+      <article class="proj">
+        <div class="proj-head"><span class="proj-num">VT_Projet21</span><span class="proj-date">07/10/2026</span></div>
+        <div class="proj-title">Installation et configuration d'une infrastructure</div>
+        <p class="proj-desc">[Contexte, ce que tu as installé/configuré, résultat.]</p>
+        <div class="proj-tags"><span class="proj-tag">Bloc 1</span><span </div>
+        <a class="proj-link" href="[lien fiche]">Voir le projet →</a>
+      </article>
+
+      <article class="proj stage">
+        <div class="proj-head"><span class="proj-num">Milieu pro — 1ʳᵉ année</span><span class="proj-date">à partir du 11/05/2026</span></div>
+        <div class="proj-title">Conception, déploiement et administration d'une infrastructure réseau virtualisée</div>
+        <p class="proj-desc">[Contexte de l'entreprise, mission confiée, ce que tu as livré.]</p>
+        <div class="proj-tags"><span class="proj-tag">Bloc 1</span><span 
+        <a class="proj-link" href="[lien fiche]">Voir le projet →</a>
+      </article>
+
+      <article class="proj stage">
+        <div class="proj-head"><span class="proj-num">Milieu pro — 1ʳᵉ année</span><span class="proj-date">à partir du 21/05/2026</span></div>
+        <div class="proj-title">Installation physique de l'infrastructure réseau (câblage cuivre RJ45 et fibre)</div>
+        <p class="proj-desc">[Contexte, environnement de câblage, résultat.]</p>
+        <div class="proj-tags"><span class="proj-tag">Bloc 1</span></div>
+        <a class="proj-link" href="[lien fiche]">Voir le projet →</a>
+      </article>
+
+      <article class="proj stage">
+        <div class="proj-head"><span class="proj-num">Milieu pro — 1ʳᵉ année</span><span class="proj-date">à partir du 20/05/2026</span></div>
+        <div class="proj-title">Support informatique, supervision du parc et services NAS/messagerie</div>
+        <p class="proj-desc">[Contexte de la mission, outils utilisés, résultat.]</p>
+        <div class="proj-tags"><span class="proj-tag">Bloc 1</span><span class="proj-tag">Bloc 2</span><span 
+        <a class="proj-link" href="[lien fiche]">Voir le projet →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="referentiel">
+  <div class="wrap">
+    <div class="kicker">04 — TABLEAU DE SYNTHÈSE</div>
+    <h2>Correspondance projets × compétences</h2>
+    <p class="lede">Structure alignée sur le document E5 : réalisations en lignes, blocs de compétences en colonnes.</p>
+
+    <div class="synth-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Réalisation</th><th>Période</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th><th>H</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>VT_Projet1 — Poste de travail</td><td>05/09/2025</td><td class="chk">✓</td><td class="dash">—</td><td class="dash">—</td><td class="chk">✓</td><td class="chk">✓</td><td class="dash">—</td></tr>
+          <tr><td>VT_Projet2 — VM & système d'exploitation</td><td>17/09/2025</td><td class="dash">—</td><td class="dash">—</td><td class="dash">—</td><td class="dash">—</td><td class="dash">—</td><td class="chk">✓</td></tr>
+          <tr><td>VT_Projet3 — Active Directory Windows 2016</td><td>04/12/2025</td><td class="dash">—</td><td class="dash">—</td><td class="dash">—</td><td class="dash">—</td><td class="chk">✓</td><td class="dash">—</td></tr>
+          <tr><td>VT_Projet4 — Concepts et commutation</td><td>05/03/2026</td><td class="dash">—</td><td class="dash">—</td><td class="dash">—</td><td class="chk">✓</td><td class="dash">—</td><td class="dash">—</td></tr>
+          <tr><td>VT_Projet5 — VLAN inter-commutateur</td><td>19/03/2026</td><td class="dash">—</td><td class="dash">—</td><td class="dash">—</td><td class="chk">✓</td><td class="dash">—</td><td class="dash">—</td></tr>
+          <tr><td>VT_Projet6 — Routage inter-VLAN</td><td>02/04/2026</td><td class="dash">—</td><td class="dash">—</td><td class="dash">—</td><td class="chk">✓</td><td class="dash">—</td><td class="dash">—</td></tr>
+          <tr><td>VT_Projet7 — OCS-GLPI</td><td>25/03/2026</td><td class="chk">✓</td><td class="dash">—</td><td class="dash">—</td><td class="dash">—</td><td class="dash">—</td><td class="dash">—</td></tr>
+          <tr><td>VT_Projet21 — Installation et configuration d'une infrastructure</td><td>07/10/2026</td><td class="chk">✓</td><td class="chk">✓</td><td class="dash">—</td><td class="dash">—</td><td class="chk">✓</td><td class="dash">—</td></tr>
+          <tr><td>Infrastructure réseau virtualisée (milieu pro)</td><td>dès 11/05/2026</td><td class="chk">✓</td><td class="chk">✓</td><td class="dash">—</td><td class="dash">—</td><td class="chk">✓</td><td class="chk">✓</td></tr>
+          <tr><td>Câblage cuivre RJ45 et fibre (milieu pro)</td><td>dès 21/05/2026</td><td class="chk">✓</td><td class="dash">—</td><td class="dash">—</td><td class="dash">—</td><td class="dash">—</td><td class="dash">—</td></tr>
+          <tr><td>Support, supervision, NAS/messagerie (milieu pro)</td><td>dès 20/05/2026</td><td class="chk">✓</td><td class="chk">✓</td><td class="dash">—</td><td class="dash">—</td><td class="dash">—</td><td class="chk">✓</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="synth-note">Source : E5_VIGNERON_Timéo_tableau de synthese — Session 2027. Les coches reflètent uniquement les correspondances renseignées dans le document.</div>
+  </div>
+</section>
+
+<section id="veille">
+  <div class="wrap">
+    <div class="kicker">05 — VEILLE TECHNOLOGIQUE</div>
+    <h2>Actualités systèmes, réseaux & sécurité</h2>
+    <p class="lede">Sujets suivis régulièrement.</p>
+
+    <div class="veille-list">
+      <div class="veille-item">
+        <div class="veille-date">Oct. 2026</div>
+        <div><div class="veille-title">Patch Tuesday Microsoft (sept. 2026)</div>
+        <div class="veille-desc">973 failles corrigées (record), dont 2 zero-day et 20 failles « wormables » sur DNS/DHCP/Netlogon. Retenu : l'importance de patcher vite les services réseau que j'administre.</div></div>
+      </div>
+      <div class="veille-item">
+        <div class="veille-date">pas fini</div>
+        <div><div class="veille-title">pas fini</div>
+        <div class="veille-desc">pas fini</div></div>
+      </div>
+      <div class="veille-item">
+        <div class="veille-date">pas fini</div>
+        <div><div class="veille-title">pas fini</div>
+        <div class="veille-desc">pas fini</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="kicker">06 — CONTACT</div>
+    <h2>Entrons en contact</h2>
+    <p class="lede" style="margin-top:8px;">Coordonnées et liens professionnels.</p>
+    <div class="contact-links">
+      <a href="mailto:timeo.vigneron27@gmail.com">timeo.vigneron27@gmail.com</a>
+      <a href="[lien GitHub]">GitHub</a>
+      <a href="[lien du site]">Site</a>
+    </div>
+    <div class="fine">Timéo Vigneron · BTS SIO — Services Informatiques aux Organisations · SISR<br>© 2026 · Session 2027 · Lycée Robert Schuman — Metz</div>
+  </div>
+</footer>
+
+<script>
+  const sections = document.querySelectorAll('section, header.hero');
+  const links = document.querySelectorAll('.navlinks a');
+  const byId = id => document.querySelector(`.navlinks a[href="#${id}"]`);
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting){
+        links.forEach(l => l.classList.remove('active'));
+        const link = byId(e.target.id);
+        if(link) link.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-40% 0px -50% 0px' });
+  sections.forEach(s => { if(s.id) io.observe(s); });
+</script>
+
+</body>
+</html>
